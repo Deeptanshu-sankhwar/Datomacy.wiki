@@ -1,4 +1,4 @@
-> **Version 1.0** | **Last Updated: January 2025**
+> **Version 1.0** | **Last Updated: 5th September 2025**
 
 ## Table of Contents
 
@@ -42,11 +42,11 @@ Final Score = Base Value × Depth Multiplier × Market Multiplier × Freshness M
 
 | Category | Base Score | Description | Examples |
 |----------|------------|-------------|----------|
-| **Behavioral Data** | 8 | Direct user behavior insights | Video watching, ad interactions, subscriptions |
+| **Behavioral Data** | 8 | Direct user behavior insights | Video watching, subscriptions, channel interactions |
+| **Ad Behavior Data** | 6 | Ad interaction patterns | Ad skipping, ad completion, ad clicks |
 | **Engagement Data** | 4 | Content interaction patterns | Likes, comments, seeking, video navigation |
 | **Interaction Data** | 2 | Basic playback controls | Play, pause, video start/end events |
 | **Passive Data** | 1 | Background tracking | Page views, mouse activity, navigation |
-| **Negative Data** | -1 | Ad avoidance behavior | Ad skipping reduces profile value |
 
 ## Depth Multipliers
 
