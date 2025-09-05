@@ -1,6 +1,4 @@
-# TubeDAO Earnings Protocol
-
-**Version 1.0** | **Last Updated: January 2025**
+**Version 1.0** | **Last Updated: 4th September, 2025**
 
 ## Overview
 
