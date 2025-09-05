@@ -1,4 +1,19 @@
-**Version 1.0** | **Last Updated: 4th September, 2025**
+> **Version 1.0** | **Last Updated: January 2025**
+
+## Table of Contents
+
+- [Overview](#overview)
+- [Core Algorithm](#core-algorithm)
+- [Data Quality Categories](#data-quality-categories)
+- [Depth Multipliers](#depth-multipliers)
+- [Market Timing Multipliers](#market-timing-multipliers)
+- [Data Freshness Multipliers](#data-freshness-multipliers)
+- [Quality Scoring Framework](#quality-scoring-framework)
+- [Algorithm Implementation](#algorithm-implementation)
+- [Calculation Examples](#calculation-examples)
+- [Privacy & Control](#privacy--control)
+- [Technical Implementation](#technical-implementation)
+- [Protocol Updates](#protocol-updates)
 
 ## Overview
 
@@ -6,7 +21,7 @@ TubeDAO rewards users for contributing high-quality YouTube behavioral data thro
 
 ## Core Algorithm
 
-The earnings calculation uses a multi-factor analysis framework:
+The earnings calculation uses a **multi-factor analysis framework**:
 
 ```
 Final Score = Base Value × Depth Multiplier × Market Multiplier × Freshness Multiplier × Breadth Score × Quality Bonus
@@ -14,34 +29,24 @@ Final Score = Base Value × Depth Multiplier × Market Multiplier × Freshness M
 
 ### Calculation Components
 
-1. **Base Value** - Event type classification score
-2. **Depth Multiplier** - Engagement quality assessment  
-3. **Market Multiplier** - Timing-based demand adjustment
-4. **Freshness Multiplier** - Data recency premium
-5. **Breadth Score** - Session diversity evaluation
-6. **Quality Bonus** - Overall user quality tier
+| Component | Description |
+|-----------|-------------|
+| **Base Value** | Event type classification score |
+| **Depth Multiplier** | Engagement quality assessment |
+| **Market Multiplier** | Timing-based demand adjustment |
+| **Freshness Multiplier** | Data recency premium |
+| **Breadth Score** | Session diversity evaluation |
+| **Quality Bonus** | Overall user quality tier |
 
 ## Data Quality Categories
 
-### Behavioral Data (Base Score: 8)
-Direct user behavior insights
-- Video watching, ad interactions, subscriptions
-
-### Engagement Data (Base Score: 4)  
-Content interaction patterns
-- Likes, comments, seeking, video navigation
-
-### Interaction Data (Base Score: 2)
-Basic playback controls
-- Play, pause, video start/end events
-
-### Passive Data (Base Score: 1)
-Background tracking
-- Page views, mouse activity, navigation
-
-### Negative Data (Base Score: -1)
-Ad avoidance behavior
-- Ad skipping reduces profile value
+| Category | Base Score | Description | Examples |
+|----------|------------|-------------|----------|
+| **Behavioral Data** | 8 | Direct user behavior insights | Video watching, ad interactions, subscriptions |
+| **Engagement Data** | 4 | Content interaction patterns | Likes, comments, seeking, video navigation |
+| **Interaction Data** | 2 | Basic playback controls | Play, pause, video start/end events |
+| **Passive Data** | 1 | Background tracking | Page views, mouse activity, navigation |
+| **Negative Data** | -1 | Ad avoidance behavior | Ad skipping reduces profile value |
 
 ## Depth Multipliers
 
@@ -101,20 +106,23 @@ Activity level in 5-minute windows:
 ## Quality Scoring Framework
 
 Overall quality score (0-10) calculated from:
-- Engagement Depth (30% weight)
-- Market Timing (25% weight)  
-- Data Freshness (25% weight)
-- Breadth Diversity (20% weight)
+
+| Component | Weight | Description |
+|-----------|--------|-------------|
+| **Engagement Depth** | 30% | How meaningful the interaction was |
+| **Market Timing** | 25% | When the interaction occurred |
+| **Data Freshness** | 25% | How recent the data is |
+| **Breadth Diversity** | 20% | Variety of interactions in session |
 
 ### Quality Tiers
 
-| Score Range | Bonus Multiplier |
-|-------------|------------------|
-| 8.0-10.0 | 1.5x |
-| 6.0-7.9 | 1.2x |
-| 4.0-5.9 | 1.0x |
-| 2.0-3.9 | 0.7x |
-| 0.0-1.9 | 0.4x |
+| Score Range | Bonus Multiplier | Tier |
+|-------------|------------------|------|
+| 8.0-10.0 | 1.5x | Excellent |
+| 6.0-7.9 | 1.2x | Good |
+| 4.0-5.9 | 1.0x | Average |
+| 2.0-3.9 | 0.7x | Poor |
+| 0.0-1.9 | 0.4x | Very Poor |
 
 ## Algorithm Implementation
 
@@ -223,53 +231,62 @@ calculateQualityScore(depthMultiplier, marketMultiplier, freshnessMultiplier, br
 
 ## Calculation Examples
 
-### Example 1: Peak Hour Ad Interaction
+| Example | Base Score | Depth | Market | Freshness | Breadth | Final Score |
+|---------|------------|-------|--------|-----------|---------|-------------|
+| **Peak Hour Ad Interaction** | 8 | 1.0x | 1.4x | 1.5x | 1.0x | **16.8 points** |
+| **Extended Video Watch** | 8 | 1.6x | 1.2x | 1.2x | 1.2x | **22.1 points** |
+| **Basic Page View** | 1 | 0.6x | 0.6x | 1.0x | 0.8x | **0.3 points** |
+
+### Detailed Breakdown
+
+#### Example 1: Peak Hour Ad Interaction
 ```
-Base Score: 8
-Depth: 1.0x | Market: 1.4x | Freshness: 1.5x | Breadth: 1.0x
-Final Score: 8 × 1.0 × 1.4 × 1.5 × 1.0 = 16.8 points
+8 × 1.0 × 1.4 × 1.5 × 1.0 = 16.8 points
 ```
 
-### Example 2: Extended Video Watch
+#### Example 2: Extended Video Watch  
 ```
-Base Score: 8  
-Depth: 1.6x | Market: 1.2x | Freshness: 1.2x | Breadth: 1.2x
-Final Score: 8 × 1.6 × 1.2 × 1.2 × 1.2 = 22.1 points
+8 × 1.6 × 1.2 × 1.2 × 1.2 = 22.1 points
 ```
 
-### Example 3: Basic Page View
+#### Example 3: Basic Page View
 ```
-Base Score: 1
-Depth: 0.6x | Market: 0.6x | Freshness: 1.0x | Breadth: 0.8x  
-Final Score: 1 × 0.6 × 0.6 × 1.0 × 0.8 = 0.3 points
+1 × 0.6 × 0.6 × 1.0 × 0.8 = 0.3 points
 ```
 
 ## Privacy & Control
 
-- Full control over data collection
-- Raw data never leaves your device  
-- Only behavioral patterns are shared
-- Anonymous data processing
+| Feature | Description |
+|---------|-------------|
+| **User Control** | Full control over data collection |
+| **Data Privacy** | Raw data never leaves your device |
+| **Sharing Model** | Only behavioral patterns are shared |
+| **Processing** | Anonymous data processing |
 
 ## Technical Implementation
 
 ### Anti-Gaming Protection
-- Behavioral consistency analysis
-- Timing pattern validation
-- Interaction depth verification
-- Artificial activity detection
 
-### Data Categories
+| Protection | Method |
+|------------|--------|
+| **Behavioral Analysis** | Consistency pattern validation |
+| **Timing Validation** | Natural interaction timing checks |
+| **Depth Verification** | Meaningful engagement verification |
+| **Activity Detection** | Artificial behavior identification |
+
+### Data Categories Foundation
+
 Based on advertising industry insights for sustainable reward distribution aligned with actual market value.
 
 ## Protocol Updates
 
 This earning protocol evolves based on:
-- Community feedback
-- Market demand changes  
-- Platform algorithm updates
-- Data partnership opportunities
+
+- **Community feedback** - User suggestions and improvements
+- **Market demand changes** - Advertiser value adjustments  
+- **Platform algorithm updates** - YouTube platform changes
+- **Data partnership opportunities** - New data monetization channels
 
 ---
 
-**Note:** This protocol describes the scoring mechanism for evaluating data quality. Actual reward values depend on market demand, partnerships, and token economics. Scores represent relative value, not guaranteed monetary amounts.
+> **Important Note:** This protocol describes the scoring mechanism for evaluating data quality. Actual reward values depend on market demand, partnerships, and token economics. Scores represent relative value, not guaranteed monetary amounts.
